@@ -359,3 +359,27 @@ jobs:
           name: playwright-report
           path: packages/*/playwright-report/
           retention-days: 7
+
+  # GitHub turns a schedule off in a public repository after 60 days with no
+  # repository activity, and a repository whose only job is to be read may well
+  # go that long. Enabling the workflow again from a run is reported to restart
+  # that count. GitHub does not document it, so the notes carry a date on which
+  # to check it held (decision 13).
+  #
+  # A job of its own so `actions: write` is held here and nowhere else: the
+  # test job runs third-party code and keeps a read-only token. No checkout, no
+  # install — one call to the REST API's enable endpoint per workflow.
+  keep-schedule:
+    name: Keep the schedule on
+    needs: run
+    if: always() && (github.event_name == 'schedule' || github.event.inputs.report_as_ci == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write
+    steps:
+      - name: Enable the scheduled workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/on-demand.yml/enable"
