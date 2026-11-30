@@ -512,6 +512,13 @@ exists for.
   it. So it is a hope with a date on it: the last commit was on 1 December, so
   if the daily rows are still arriving in February with no commit in between,
   it works. If they stop, the fallback is a commit, which is documented.
+- **The time is a request.** GitHub starts a scheduled run when it gets to
+  it, and its documentation says a run can be delayed at busy times. Measured
+  over the first six days (25–30 November), this one started between
+  8 h 16 min and 9 h 38 min after the time in the cron line. Nothing depends on
+  the hour — the row says when it ran — but the cron line is not when the
+  dashboard's newest real run will appear, and the two suites' half hour apart
+  does not keep them from running at once.
 - The run is always everything, so the dashboard's CI rows never show a slice,
   and `service` is always `all`.
 - The five dispatch inputs are no longer a contract anything calls. They stay:

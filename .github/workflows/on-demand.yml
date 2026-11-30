@@ -20,8 +20,10 @@ name: On-demand
 # `report_as_ci` starts the same run by hand.
 on:
   schedule:
-    # 02:30 UTC daily, half an hour after the API suite's run, so the two never
-    # race for the same minute of the dashboard's history.
+    # Asked for at 02:30 UTC daily, half an hour after the API suite's run.
+    # GitHub starts a scheduled run when it gets to it, not on the minute: these
+    # have started 8 h 16 min to 9 h 38 min late (decision 13), so the half hour
+    # apart is a request, not a promise that the two never run at once.
     - cron: '30 2 * * *'
   workflow_dispatch:
     inputs:
