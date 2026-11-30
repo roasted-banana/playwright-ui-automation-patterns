@@ -506,6 +506,12 @@ exists for.
 - GitHub turns a schedule off in a public repository after 60 days without
   activity. The dashboard's history then stops quietly; the only sign is the
   date on its newest CI row.
+  **1 December: a counter-measure.** After each daily run, the `keep-schedule` job enables `on-demand.yml` again
+  through the REST API, from a job of its own that alone holds `actions: write`.
+  Doing that is reported to restart GitHub's count; GitHub does not document
+  it. So it is a hope with a date on it: the last commit was on 1 December, so
+  if the daily rows are still arriving in February with no commit in between,
+  it works. If they stop, the fallback is a commit, which is documented.
 - The run is always everything, so the dashboard's CI rows never show a slice,
   and `service` is always `all`.
 - The five dispatch inputs are no longer a contract anything calls. They stay:
